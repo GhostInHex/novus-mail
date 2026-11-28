@@ -21,9 +21,7 @@ export default async function ConnectPage({ searchParams }: ConnectPageProps) {
   const { connection_error } = await searchParams;
   const storedStatus = await getStoredConnectionStatus(session.tenantId);
 
-  // The dashboard sends people here with connection_error when stored credentials
-  // fail at load time; redirecting back would loop forever.
-  if (storedStatus.readyForWorkspace && !connection_error) {
+  if (storedStatus.readyForWorkspace) {
     log.info("connect_route_decision_timing", {
       tenantId: session.tenantId,
       decision: "redirect_dashboard",

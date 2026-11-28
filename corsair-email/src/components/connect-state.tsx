@@ -10,14 +10,13 @@ type ConnectStateProps = {
 const CONNECTION_ERROR_COPY: Record<string, string> = {
   missing_config:
     "This app is not configured for Google data access yet. Ask the app owner to finish setup.",
-  auth: "Your Google connection expired or was revoked. Reconnect to continue.",
   oauth_denied: "Access was not granted. Try connecting again.",
   oauth_failed: "The Google connection did not complete. Try again.",
   tenant_mismatch:
     "The Google connection did not match this workspace. Try again.",
 };
 export function ConnectState({ status, connectionError }: ConnectStateProps) {
-  const action = !status.gmail.authorized || connectionError === "auth"
+  const action = !status.gmail.authorized
     ? "/api/auth/corsair/start/gmail"
     : !status.calendar.authorized
       ? "/api/auth/corsair/start/googlecalendar"
