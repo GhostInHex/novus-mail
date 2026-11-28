@@ -47,11 +47,7 @@ export default async function DashboardPage() {
     );
   } catch (error) {
     if (isAuthError(error)) {
-      log.error("dashboard_workspace_auth_error", {
-        tenantId: session.tenantId,
-        error: error instanceof Error ? error.message : String(error),
-      });
-      redirect(`${ROUTES.connect}?connection_error=auth`);
+      redirect(ROUTES.connect);
     }
 
     throw error;
